@@ -118,6 +118,11 @@
                 tasklist.appendChild(remove);
                 markasDone.addEventListener('click', function() {
                     assignment.completed = true;
+
+                    let exp = Number(localStorage.getItem('XP') || 0);
+                    exp += 10;
+                    localStorage.setItem('XP', exp);
+
                     showtasks();
                     storetasks();
                 })

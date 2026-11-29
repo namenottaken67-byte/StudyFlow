@@ -57,6 +57,7 @@
         <button id = "begin">Start</button>
         <button id = "pause">Pause</button>
         <button id = "restart">Reset</button>
+        <button id = "complete">Finish Session</button>
     </div>
 
     <script>
@@ -64,6 +65,11 @@
         const starttimer = document.getElementById('begin');
         const pausetimer = document.getElementById('pause');
         const resettimer = document.getElementById('restart');
+        const finishsession = document.getElementById('complete');
+        const minimumtime = 600; // 10 minutes
+
+        let lastdate = localStorage.getItem('lastdate');
+        let streak = Number(localStorage.getItem('streak')) || 0;
 
         let seconds = 0;
         let interval = null;
@@ -91,6 +97,45 @@
         resettimer.addEventListener('click', function() {
             clearInterval(interval);
             interval = null;
+            seconds = 0;
+            sessiontimer.textContent = "00:00:00";
+        });
+
+        finishsession.addEventListener('click', function() {
+            clearInterval(interval);
+            interval = null;
+
+            if (seconds >= minimumtime) {
+                let sessionsdone = Number(localStorage.getItem('sessionsdone') || 0);
+                sessionsdone++;
+                localStorage.setItem('sessionsdone', sessionsdone);
+
+                let currentday = new Date().toDateString();
+
+                lastdate = localStorage.getItem('lastdate');
+                streak = Number(localStorage.getItem('streak')) || 0;
+
+                if (lastdate !== currentday) {
+                    let daybefore = new Date();
+                    daybefore.setDate(daybefore.getDate() - 1);
+
+                    if (lastdate === daybefore.toDateString()) {
+                        streak++;
+                    } else {
+                        streak = 1;
+                    }
+                }
+
+                lastdate = currentday;
+
+                localStorage.setItem('lastdate', lastdate);
+                localStorage.setItem('streak', streak);
+
+                alert("Nice work! You finished a study session!");
+            } else {
+                alert("Your session needs to be at least 10 minutes for it to count.");
+            }
+
             seconds = 0;
             sessiontimer.textContent = "00:00:00";
         });

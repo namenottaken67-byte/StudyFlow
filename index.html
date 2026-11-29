@@ -40,6 +40,29 @@
             display: flex;
             gap: 1rem;
         }
+
+        .XPholder {
+            padding: 20px;
+            border-radius: 12px;
+            background: white;
+            margin: 20px 0;
+        }
+
+        .XPbar {
+            width: 100%;
+            height: 12px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #XPfill {
+            width: 0%;
+            height: 100%;
+            background: #4caf50;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
     </style>
 </head>
 <body>
@@ -60,13 +83,51 @@
 
     <h2>My Progress</h2>
     <p id="taskscompleted"></p>
+
+    <p id = "streakcounter">Streak: 0 days</p>
     
+    <div class="XPholder">
+        <p id="Level">Level</p>
+
+        <p id="XP">0 / 100 XP</p>
+
+        <div class="XPbar">
+            <div id = "XPfill"></div>
+        </div>
+    </div>
+
+    <div class="Accomplishments">
+        <h2>Achievements</h2>
+        <p id = "firstaccomplishment">Beginner - 🔒 First Assignment Done!</p>
+        <p id = "second">Session Starter - 🔒 First Session Completed! (at least 10 minutes)</p>
+        <p id = "third">3-Day Streak - 🔒 3 Days In a Row!</p>
+        <p id = "fourth">Level 5 - 🔒 Reach Level 5!</p>
+        <p id = "fifth">5-Day Streak - 🔒 5 Days in a Row!</p>
+    </div>
 
     <h2>Next Task(s)</h2>
     <p id="notasks">You have no tasks yet.</p>
     <ul id="listoftasks"></ul>
 
     <script>
+        let exp = Number(localStorage.getItem('XP') || 0);
+        let levels = 1;
+
+        const expdisplay = document.getElementById('XP');
+        const levelsdisplay = document.getElementById('Level');
+        const expfill = document.getElementById('XPfill');
+
+        function updatePoints() {
+            exp = Number(localStorage.getItem('XP') || 0);
+            let currentexp = exp % 100;
+
+            levels = Math.floor(exp / 100) + 1;
+
+            expdisplay.textContent = currentexp + " / 100 XP";
+            levelsdisplay.textContent = "Level" + " " + levels;
+            expfill.style.width = currentexp + "%";
+        }
+
         const listinDashboard = document.getElementById('listoftasks');
         const storedstuff = JSON.parse(localStorage.getItem('tasks2')) || [];
         console.log("Saved tasks:", storedstuff);
@@ -109,6 +170,59 @@
             nomessage.style.display = 'none';
         }
 
+        const firstAccomplishment = document.getElementById('firstaccomplishment');
+
+        function updateAccomplishments() {
+            let finishedassignments = JSON.parse(localStorage.getItem('tasks2')) || [];
+
+            const hasdonetask = finishedassignments.some(task => task.completed);
+
+            if (hasdonetask === true) {
+                firstAccomplishment.textContent = "Beginner - You completed your first task!🎉";
+            }
+
+            let sessionsdone = Number(localStorage.getItem('sessionsdone') || 0);
+
+            if (sessionsdone >= 1) {
+                document.getElementById('second').textContent = "Session Starter - You finished your first session!🎉";
+            }
+
+            let streak = Number(localStorage.getItem('streak')) || 0;
+
+            if (streak >= 3) {
+                document.getElementById('third').textContent = "3-Day Streak - You studied for 3 days in a row!🎉";
+            }
+
+            if (streak >= 5) {
+                document.getElementById('fifth').textContent = "5-Day Streak - You studied for 5 days in a row!🎉";
+            }
+
+            if (levels >= 5) {
+                document.getElementById('fourth').textContent = "Level 5 - You advanced to Level 5!🎉";
+            }
+        }
+        
+        updatePoints();
+        updateAccomplishments();
+
+        window.addEventListener('storage', function() {
+            updatePoints();
+            updateAccomplishments();
+        });
+
+        function updatestreak() {
+            let streakcount = Number(localStorage.getItem('streak')) || 0;
+
+            document.getElementById('streakcounter').textContent = "Streak: " + "🔥" + streakcount + " days";
+        }
+
+        updatestreak();
+
+        window.addEventListener('storage', function() {
+            if (event.key === 'streak') {
+                updatestreak();
+            }
+        });
     </script>
     
 </body>
