@@ -80,6 +80,20 @@
     <ul id='taskul'></ul>
 
     <script>
+        async function eventtracking(nameofevent) {
+            try {
+                await fetch("https://analyticsstudyflow.namenottaken67.workers.dev/",
+                {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({event: nameofevent})
+                });
+            }
+            catch (error) {
+                console.error("Error with analytics:", error);
+            }
+        }
+
         const form = document.getElementById('tasks');
         const name1 = document.getElementById('name');
         const class1 = document.getElementById('class');
@@ -142,6 +156,7 @@
 
         function storetasks() {
             localStorage.setItem('tasks2', JSON.stringify(tasks2));
+            eventtracking('task_added');
         }
 
         showtasks();
