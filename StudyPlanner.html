@@ -153,6 +153,7 @@
                 empty1.style.display = "none";
             }
         }
+        eventtracking('task_completed');
 
         function storetasks() {
             localStorage.setItem('tasks2', JSON.stringify(tasks2));

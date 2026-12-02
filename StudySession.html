@@ -61,6 +61,20 @@
     </div>
 
     <script>
+        async function eventtracking(nameofevent) {
+            try {
+                await fetch("https://analyticsstudyflow.namenottaken67.workers.dev/",
+                {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({event: nameofevent})
+                });
+            }
+            catch (error) {
+                console.error("Error with analytics:", error);
+            }
+        }
+
         const sessiontimer = document.getElementById('timer');
         const starttimer = document.getElementById('begin');
         const pausetimer = document.getElementById('pause');
@@ -139,6 +153,8 @@
             seconds = 0;
             sessiontimer.textContent = "00:00:00";
         });
+
+        eventtracking('studysession_completed');
     </script>
 
     <!-- Cloudflare Web Analytics -->

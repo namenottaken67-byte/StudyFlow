@@ -110,6 +110,20 @@
     <ul id="listoftasks"></ul>
 
     <script>
+        async function eventtracking(nameofevent) {
+            try {
+                await fetch("https://analyticsstudyflow.namenottaken67.workers.dev/",
+                {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({event: nameofevent})
+                });
+            }
+            catch (error) {
+                console.error("Error with analytics:", error);
+            }
+        }
+
         let exp = Number(localStorage.getItem('XP') || 0);
         let levels = 1;
 
@@ -204,6 +218,7 @@
         
         updatePoints();
         updateAccomplishments();
+        eventtracking('achievement_reached');
 
         window.addEventListener('storage', function() {
             updatePoints();
