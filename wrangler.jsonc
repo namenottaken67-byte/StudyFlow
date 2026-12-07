@@ -1,6 +1,6 @@
 {
     "name": "studyflow1",
-    "compatibility-date": "2026-12-01",
+    "compatibility_date": "2026-12-06",
     "assets": {
         "directory": "."
     }
